@@ -1,7 +1,7 @@
 Methods: queryRow, queryValue, queryArray, queryHash, queryKeyValue, count.
 
 ```js
-connection.queryRow('SELECT * FROM Language where LanguageId=?', [3], function(err, row) {
+var query = connection.queryRow('SELECT * FROM Language where LanguageId=?', [3], function(err, row) {
 	console.dir({queryRow:row});
 	/* Example:
 		row: {
@@ -14,7 +14,7 @@ connection.queryRow('SELECT * FROM Language where LanguageId=?', [3], function(e
 	*/
 });
 
-connection.queryValue('SELECT LanguageName FROM Language where LanguageId=?', [8],
+var query = connection.queryValue('SELECT LanguageName FROM Language where LanguageId=?', [8],
 	function(err, name) {
 	console.dir({queryValue:name});
 	/* Example:
@@ -22,14 +22,14 @@ connection.queryValue('SELECT LanguageName FROM Language where LanguageId=?', [8
 	*/
 });
 
-connection.queryArray('SELECT LanguageSign FROM Language', [], function(err, result) {
+var query = connection.queryArray('SELECT LanguageSign FROM Language', [], function(err, result) {
 	console.dir({queryHash:result});
 	/* Example:
 		queryArray: [ 'de', 'en', 'es', 'fr', 'it', 'pl', 'ru', 'ua' ]
 	*/
 });
 
-connection.queryHash(
+var query = connection.queryHash(
 	'SELECT LanguageSign, LanguageId, LanguageName, Caption, LanguageISO FROM Language', [],
 function(err, result) {
 	console.dir({queryHash:result});
@@ -64,7 +64,7 @@ function(err, result) {
 	*/
 });
 
-connection.queryKeyValue(
+var query = connection.queryKeyValue(
 	'SELECT LanguageISO, LanguageName FROM Language', [], function(err, keyValue) {
 	console.dir({queryKeyValue:keyValue});
 	/* Example:
@@ -81,7 +81,7 @@ connection.queryKeyValue(
 	*/
 });
 
-connection.count('Language', { LanguageId: ">3" }, function(err, count) {
+var query = connection.count('Language', { LanguageId: ">3" }, function(err, count) {
 	console.dir({count:count});
 	/* Example:
 		count: 9
