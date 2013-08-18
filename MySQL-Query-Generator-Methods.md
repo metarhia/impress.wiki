@@ -23,7 +23,7 @@ connection.insert('Language', {
 	LanguageSign:'TT',
 	LanguageISO:'TT',
 	Caption:'Tatar'
-}, function(err, recordId) {
+}, function(err, recordId, query) {
 	console.dir({insert:recordId});
 });
 
@@ -33,7 +33,7 @@ connection.update('Language', {
 	LanguageSign:'TT',
 	LanguageISO:'TT',
 	Caption:'Tatarca'
-}, function(err, affectedRows) {
+}, function(err, affectedRows, query) {
 	console.dir({update:affectedRows});
 });
 
@@ -43,11 +43,11 @@ connection.upsert('Language', {
 	LanguageSign:'TT',
 	LanguageISO:'TT',
 	Caption:'Tatarca'
-}, function(err, affectedRows) {
+}, function(err, affectedRows, query) {
 	console.dir({upsert:affectedRows});
 });
 
-connection.delete('Language', { LanguageSign:'TT' }, function(err, affectedRows) {
+connection.delete('Language', { LanguageSign:'TT' }, function(err, affectedRows, query) {
 	console.dir({delete:affectedRows});
 });
 ```
